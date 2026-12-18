@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · VisionLabel AI{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4"><div><span class="eyebrow">WORKSPACE</span><h1 class="h2 fw-bold mt-1">Your images</h1></div><a href="/" class="btn btn-primary">＋ Upload image</a></div>
+{% if items %}
+<div class="row g-3">{% for item in items %}
+<div class="col-sm-6 col-lg-4"><div class="image-card">
+  <img src="{{ url_for('image_file', folder='uploads', filename=item.id ~ ('.' ~ item.filename.rsplit('.',1)[-1])) }}" onerror="this.style.display='none'" alt="">
+  <div class="p-3"><div class="fw-semibold text-break">{{ item.filename }}</div><div class="small text-secondary mt-1">{{ item.count }} objects · {{ 'Annotated' if item.annotated else 'Not processed' }}</div>
+  {% if item.annotated %}<a class="btn btn-sm btn-outline-primary mt-3" href="{{ url_for('editor', image_id=item.id) }}">Open editor</a>{% endif %}
+  </div></div></div>
+{% endfor %}</div>
+{% else %}<div class="empty-state"><div class="display-6">▧</div><h4>No images yet</h4><p class="text-secondary">Upload your first image to begin annotating.</p><a href="/" class="btn btn-primary">Upload an image</a></div>{% endif %}
+{% endblock %}

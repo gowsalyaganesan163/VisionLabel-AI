@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Upload · VisionLabel AI{% endblock %}
+{% block content %}
+<section class="hero p-4 p-md-5 mb-4">
+  <span class="eyebrow">AI-POWERED DATASET WORKFLOW</span>
+  <h1 class="display-5 fw-bold mt-2">Turn images into<br><span class="accent">structured annotations.</span></h1>
+  <p class="lead text-secondary mt-3">Upload an image, detect objects automatically, review bounding boxes, and export dataset labels.</p>
+  <form action="/upload" method="post" enctype="multipart/form-data" class="upload-panel mt-4">
+    <label for="image" class="form-label fw-semibold">Choose an image</label>
+    <input class="form-control form-control-lg" type="file" id="image" name="image" accept="image/*" required>
+    <button class="btn btn-primary btn-lg mt-3">Upload & annotate</button>
+    <p class="small text-secondary mt-2 mb-0">PNG, JPG, JPEG, WEBP or BMP · Maximum 20 MB</p>
+  </form>
+</section>
+<div class="row g-3">
+  <div class="col-md-4"><div class="feature-card"><div class="feature-icon">▣</div><h5>Object detection</h5><p>YOLO predicts object classes, boxes and confidence scores.</p></div></div>
+  <div class="col-md-4"><div class="feature-card"><div class="feature-icon">✎</div><h5>Human review</h5><p>Correct labels and bounding-box coordinates before exporting.</p></div></div>
+  <div class="col-md-4"><div class="feature-card"><div class="feature-icon">⇩</div><h5>Dataset export</h5><p>Download annotations as JSON, YOLO text or COCO JSON.</p></div></div>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Annotation editor · VisionLabel AI{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+ <div><span class="eyebrow">ANNOTATION REVIEW</span><h1 class="h3 fw-bold mt-1">{{ data.filename }}</h1></div>
+ <div class="d-flex gap-2"><a class="btn btn-outline-secondary btn-sm" href="/dashboard">Dashboard</a><button id="saveBtn" class="btn btn-primary btn-sm">Save changes</button></div>
+</div>
+<div class="row g-4">
+ <div class="col-lg-8"><div class="canvas-panel">
+   <div class="canvas-toolbar"><span class="small text-secondary">Click and drag on the image to add a box. Select a box to edit its label.</span><button id="deleteBtn" class="btn btn-sm btn-outline-danger">Delete selected</button></div>
+   <div class="canvas-wrap"><canvas id="canvas"></canvas></div>
+ </div>
+ <div class="d-flex flex-wrap gap-2 mt-3">
+  <a class="btn btn-outline-primary btn-sm" href="{{ url_for('image_file', folder='annotated', filename=data.annotated_filename) }}" target="_blank">View rendered image</a>
+  <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('export_file', image_id=data.id, format_name='json') }}">JSON</a>
+  <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('export_file', image_id=data.id, format_name='yolo') }}">YOLO TXT</a>
+  <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('export_file', image_id=data.id, format_name='coco') }}">COCO JSON</a>
+ </div></div>
+ <div class="col-lg-4"><div class="side-panel">
+   <h5 class="fw-bold">Image description</h5><textarea id="description" class="form-control mb-4" rows="4">{{ data.description }}</textarea>
+   <div class="d-flex justify-content-between align-items-center"><h5 class="fw-bold mb-0">Detected objects</h5><span class="badge text-bg-light" id="count"></span></div>
+   <div id="objectList" class="object-list mt-3"></div>
+   <p class="small text-secondary mt-3">Boxes use pixel coordinates. Drag on the image to add a new box; use the list to rename labels.</p>
+ </div></div>
+</div>
+<script id="annotation-data" type="application/json">{{ data|tojson }}</script>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/editor.js') }}"></script>{% endblock %}

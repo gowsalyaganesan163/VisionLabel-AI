@@ -1,0 +1,17 @@
+
+venv/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+
+uploads/*
+!uploads/.gitkeep
+
+annotated/*
+!annotated/.gitkeep
+
+exports/*
+!exports/.gitkeep
+
+*.pt
